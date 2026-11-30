@@ -1,0 +1,215 @@
+MONOLITHIC: SINGLE APP -- > SINGLE SERVER -- > SINGLE DATABASE
+MICRO SERVICES: SINGLE APP -- > MULTIPLE SERVERS -- > MULTIPLE DATABASES
+
+MICRO:
+COST WILL BE HIGH
+MAINTAINANCE
+
+LIMITATIONS OF MONLITHIC:
+1. SERVER PERFOMANCE
+
+CONTAINERS:
+SERVER = CONTAINER
+
+Containers will not have os by default.
+cant able to install pacakages
+cant able to deploy the app.
+
+images: inside the image we have os and packages
+
+image (os) -- > conatiner (app)
+
+VIRTUALIZATION: process of utilizing hardware resources in better.
+CONTAINERIZATION: process of packing application with its dependencies
+APP: PUBG DEPENDENCY: MAPS
+
+PUBG:
+APP: PLAYSTORE MAPS: INTERNET
+
+DOCKER:
+its a free and open-source platform.
+docker will create containers.
+we can create, run, and deploy our apps on containers.
+its platform independent (native runs on Linux Distribution).
+containers will use host resources (cpu, mem, ram, os)
+docker will perform os level of VIRTUALIZATION called containerization.
+
+year: 2013
+developed by: Solomen Hykes and Sebastian Phal
+language: go lang
+
+
+ARCHITECTURE:
+DOCKER CLIENT: its a way of interacting with docker (command -- > op)
+DOCKER DAEMON: it manage all the docker components (images, cont, volumes, nlw)
+DOCKER HOST: where we installed docker
+DOCKER REGISTRY: it manages all the  docker images on internet.
+
+
+INSTALLATION:
+yum install docker -y
+systemctl start docker
+systemctl status docker
+
+docker pull amazonlinux		: to downlaod image
+docker run -it --name cont1 amazonlinux : to create conatiner
+
+yum install git -y
+yum install maven -y
+touch file1
+
+ctrl p q
+
+docker images		: to list images
+docker start cont1	: to start cont1
+docker stop cont1	: to stop cont1
+docker kill cont1	: to stop immedieatly cont1
+docker ps 		: to see running containers
+docker ps -a		: to see all containers
+
+HISTORY:
+  1  yum install docker -y
+    2  docker version
+    3  systemctl start docker
+    4  systemctl status docker
+    5  docker version
+    6  docker images
+    7  docker search amazonlinux
+    8  docker pull amazonlinux
+    9  docker images
+   10  lsblk
+   11  cd
+   12  cd /
+   13  du -sh
+   14  docker run -it --name cont1 amazonlinux
+   15  docker ps
+   16  docker ps -a
+   17  docker stop cont1
+   18  docker ps
+   19  docker ps -a
+   20  docker start cont1
+   21  docker ps
+   22  docker kill cont1
+   23  history
+=============================================================================================
+
+OS LEVEL VIRTUALIZATION:
+
+NOTE: apt is package manager for ubuntu
+Redhat: Yum
+Ubuntu: Apt
+
+without running apt update -y we cant install packages
+
+WORKING:
+docker pull ubuntu
+docker run -it --name cont1 ubuntu
+apt update -y
+apt install git maven apache2 tree -y
+touch file{1..5}
+
+docker commit cont1 hemanth
+docker run -it --name cont2 hemanth
+
+check version now
+
+DOCKERFILE:
+its a way of creating images automatically.
+we can reuse the docker file for multiple times.
+in Dockerfile D will be Capital always.
+Components inside the Dockerfile also Capital.
+
+Dockerfile -- > Image -- > Container -- > 
+
+
+COMPONENTS:
+FROM		: to base image (gives os)
+RUN		: to execute linux commands (image creation)
+CMD		: to execute linux commands (container creation)
+ENTRYPOINT	: high priority than cmd
+COPY 		: to copy local files to conatainer
+ADD 		: to copy Intenet files to conatainer
+WORKDIR		: to go desired folder
+LABEL 		: to attach our tags/labels
+ENV		: variables which run inside conatiner (image)
+ARGS		: variables which run outside conatiner(containers)
+VOLUME		: used to create volume for conatiner
+EXPOSE		: used to give port number
+
+EX: -1
+
+FROM ubuntu
+RUN apt update -y
+RUN apt install git maven tree apache2 -y
+
+Build : docker build -t netflix:v1 .
+cont: docker run -it --name cont3 netflix:v1
+
+ex-2:
+FROM ubuntu
+RUN apt update -y
+RUN apt install git maven tree apache2 -y
+CMD apt install default-jre -y
+
+Build : docker build -t netflix:v2 .
+cont: docker run -it --name cont4 netflix:v2
+
+EX-3:
+
+FROM ubuntu
+RUN apt update -y
+RUN apt install git maven tree apache2 -y
+COPY index.html /tmp
+ADD https://dlcdn.apache.org/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz /tmp
+
+EX-4:
+
+FROM ubuntu
+RUN apt update -y
+RUN apt install git maven tree apache2 -y
+COPY index.html /tmp
+ADD https://dlcdn.apache.org/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz /tmp
+WORKDIR /tmp
+LABEL author hemanth9848
+
+
+docker inspect cont7 
+docker inspect cont7 | grep -i author
+
+
+EX-5:
+
+FROM ubuntu
+RUN apt update -y
+RUN apt install git maven tree apache2 -y
+COPY index.html /tmp
+ADD https://dlcdn.apache.org/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz /tmp
+WORKDIR /tmp
+LABEL author hemanth9848
+ENV name vijay
+ENV client swiggy
+
+run commands inside container
+echo $name
+echo $client
+
+EX-6:
+
+FROM ubuntu
+RUN apt update -y
+RUN apt install git maven tree apache2 -y
+COPY index.html /tmp
+ADD https://dlcdn.apache.org/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz /tmp
+WORKDIR /tmp
+ENV name vijay
+ENV client swiggy
+VOLUME ["/volume1"]
+EXPOSE 8080
+
+COMMANDS:
+docker ps -a -q		: to list conatier ids
+docker stop $(docker ps -a -q) : to stop all conatiners
+docker rm $(docker ps -a -q) : to delete all conatiners
+
+docker images -q	: to print image ids
+docker rmi -f $(docker images -q) : to delete all images
