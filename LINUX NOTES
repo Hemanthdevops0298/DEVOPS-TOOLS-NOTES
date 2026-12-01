@@ -64,11 +64,9 @@ NOTE: Go to the path where you have keypair
 CONNECT: SELECT THE SERVER -- > CONNECT -- > SSH CLINET -- > COPY TO TERMINAL
 PASTE: 1. RIGHT CLICK 2. SHIFT + INSERT
 
-
 COMMANDS:
 ec2-user: default user       root: admin
 *	: refers all in linux
-
 
 sudo -i		: switch to root user form ec2-user
 clear/ctrl + l	: to clear the screen
@@ -108,11 +106,8 @@ cd dir1		: to go inside the directory
 cd ..		: to go back one directory
 rmdir dir1	: to remove a directory
 
-echo "hai raham" > file3
+echo "hai ABC" > file3
 ===============================================================
-
-
-DAY-03:
 
 STATIC: We can't modify
 DYNAMIC: We can mofify
@@ -153,30 +148,22 @@ shift+g	: bottom of file
 :set number: print lines inside the file
 
 ===========================================================================================================
-
 HARDWARE:
-
 cat /proc/meminfo	: to show memory information
 lsmem			: to show memory information
 cat /proc/cpuinfo	: to show cpu information
 lscpu			: to show cpu information
 cat /etc/os-release	: to print flavoure
 
-
 fdisk -l		: to show the ebs volume info
 lsblk			: to show the ebs volume info
-
 df			: to show the mount point
 df -m			: to show the mount point in mb
-
 free			: to show how much ram is available
 free -m			: to show how much ram is available
-
 yum install lshw -y	: to install the package 
 lshw			: to show the hardware information.
 ====================================================================================================================
-
-
 USERS: 
 ec2-user: he is the default user.
 
@@ -185,39 +172,33 @@ superuser:
 he is a normal user created by root user.
 normal user -- > visudo -- > super user
 
-useradd raham: to create a user
+useradd Hemanth: to create a user
 cat /etc/passwd: to see the users list.
 
 user -- > GROUP & FOLDER
-
 cat /etc/group: to see the groups list.
 ls /home: to show user folder on home 
-id raham: to show the user info
-passwd raham: to assign password for user
+id Hemanth: to show the user info
+passwd Hemanth: to assign password for user
 
 NOTE: in linux password will not be visible.
 password -- > more than 8 char. 
 username should not be given as password.
 
 To create super user:
-1. create user (useradd raham)
-2. password (passwd raham)
+1. create user (useradd Hemanth)
+2. password (passwd Hemanth)
 3. visudo -- > 100 -- > yy & p -- > root=raham
 
 su - rajesh : to login to super user
 
 NOTE: In linux if you are on non root use sudo command 
-
-
 root -- > normal -- > visudo -- > super user 
-
 logout or ctrl d used to exit from super user.
-
 
 =============================================================
 
 -rw-r--r-- 1 root root 0 Jun  8 16:02 file1
-
 
 TYPE OF FILES:
 -	: Regular file
@@ -227,40 +208,31 @@ d	: Directory
 l	: link file
 
 PERMISSION:
-
 rw-r--r--
 r	: read		: 4
 w	: write		: 2
 x	: executable	: 1
-
 user	: rw-	: 4+2+0	: 6
 group	: r--	: 4+0+0	: 4
 others	: r--	: 4+0+0	: 4
-
 
 chmod 777 file1
 chmod 666 file2
 
 1	: acl -- > access control list
 
-
-chown raham file1: to make raham as owner to file1
-chgrp raham file1: to make raham as group to file1
-chown raham:raham file2 : to make raham user&group for file2
-chown rajesh:raham file1: rajesh as user & raham as group
-
+chown Hemanth file1: to make Hemanth as owner to file1
+chgrp Hemanth file1: to make Hemanth as group to file1
+chown Hemanth:Hemanth file2 : to make Hemanth user&group for file2
+chown rajesh:Hemanth file1: rajesh as user & Hemanth as group
 
 groupadd devops	: to create devops group
-usermod -aG devops raham : to add raham user to devops group
-usermod -aG aws raham : to add raham user to aws group
-
-gpasswd --delete raham devops : to remove raham user form devops group
-userdel raham : to delete raham user
+usermod -aG devops Hemanth : to add Hemanth user to devops group
+usermod -aG aws Hemanth : to add Hemanth user to aws group
+gpasswd --delete Hemanth devops : to remove Hemanth user form devops group
+userdel Hemanth : to delete Hemanth user
 
 =======================================================================================================
-
-DAY-05:
-
 
 GREP : Global Regular Expression Print
 to search for a particular word
@@ -278,7 +250,6 @@ here 1 st command output will be input of 2 nd command.
 lscpu | grep cpu -i
 lsmem | grep memory -i
 dmesg | grep image -i
-
 
 SED: Stream Editor -- > to replace words in a file.
 
@@ -307,9 +278,7 @@ ps aux -- > to list process in ids
 ===========================================================================
 
 LINUX DIRECTORY SYSTEM:
-FHS 
-
-
+FHS :
 bin	: it stores all the binary files and also it stores the commands that had been executed by the user.
 sbin	: it stores the commands that had been executed by the super user.
 boot	: it contains boot images & boot files.
